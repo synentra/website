@@ -8,13 +8,14 @@ description: "Code Organization and Extension Boundaries — Synentra v2 documen
 
 | Project | Responsibility |
 | --- | --- |
-| `Synentra` | Host, endpoints, MCP gateway, middleware, startup. |
-| `Synentra.Application` | Commands, queries, normalization, governance, admission, and contracts. |
+| `Synentra.Diagnostics` | Stable diagnostic codes, categories, and exception hierarchy for the Synentra platform |
 | `Synentra.Domain` | Identity, governance, grants, approvals, execution, and value objects. |
+| `Synentra.Application` | Commands, queries, normalization, governance, admission, and contracts. |
 | `Synentra.Infrastructure` | Identity/secret providers, policy engines, adapters, networking, workers. |
 | `Synentra.Persistence` | Shared persistence models and stores. |
 | `Synentra.Persistence.Sqlite` | SQLite provider. |
 | `Synentra.Persistence.PostgreSql` | PostgreSQL provider. |
+| `Synentra` | Host, endpoints, MCP gateway, middleware, startup. |
 
 ## Extensibility
 

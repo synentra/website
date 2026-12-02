@@ -96,7 +96,7 @@ function Hero(): ReactElement {
         <p className={styles.lead}>Let agents act. Keep authority in your hands.</p>
         <p className={styles.description}>Put security and control between agent decisions and real-world actions. Govern access to HTTP APIs and MCP tools with explicit policies, human approval, and durable execution.</p>
         <div className={styles.actions}>
-          <Link className={styles.primaryButton} to="/docs/quickstart/local-development">Get started <Arrow /></Link>
+          <Link className={styles.primaryButton} to="/docs/quickstart/run-synentra-with-docker">Get started <Arrow /></Link>
           <Link className={styles.secondaryButton} href={github}>View on GitHub <Arrow /></Link>
         </div>
         <ul className={styles.compatibility} aria-label="Project foundations"><li>HTTP + MCP</li><li>Self-hosted</li><li>Apache 2.0</li></ul>
@@ -159,7 +159,7 @@ function Capabilities(): ReactElement {
 
 function GetStarted(): ReactElement {
   return <section className={styles.section} aria-labelledby="start-title"><div className={`container ${styles.startPanel}`}>
-    <div><p className={styles.kicker}>Built for your stack</p><Heading as="h2" id="start-title">Your agents. Your systems.<br />Your governance.</Heading><p>Self-host Synentra, connect your identity provider, and register the operations your agents need. Start with one HTTP target and expand from there.</p><div className={styles.actions}><Link className={styles.primaryButton} to="/docs/quickstart/local-development">Follow the QuickStart <Arrow /></Link><Link className={styles.textLink} to="/docs/getting-started">Read the introduction <Arrow /></Link></div></div>
+    <div><p className={styles.kicker}>Built for your stack</p><Heading as="h2" id="start-title">Your agents. Your systems.<br />Your governance.</Heading><p>Self-host Synentra, connect your identity provider, and register the operations your agents need. Start with one HTTP target and expand from there.</p><div className={styles.actions}><Link className={styles.primaryButton} to="/docs/quickstart/run-synentra-with-docker">Follow the QuickStart <Arrow /></Link><Link className={styles.textLink} to="/docs/getting-started">Read the introduction <Arrow /></Link></div></div>
     <div className={styles.setup}><p className={styles.setupLabel}>Your starting checklist</p><ul><li><span>01</span> .NET 10 and SQLite or PostgreSQL</li><li><span>02</span> An identity provider and issued tokens</li><li><span>03</span> A registered operation and target</li></ul><p>Self-host the runtime and connect the systems your agents need.</p></div>
   </div></section>;
 }

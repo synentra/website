@@ -1,0 +1,724 @@
+---
+title: "Run Your First Governed Agent Invocation"
+sidebar_position: 1
+description: "Run Your First Governed Agent Invocation: Identity, Policy, Execution, and Outcome"
+---
+
+In this walkthrough, you will follow a hypothetical AI coding agent as it attempts to read a file through Synentra v2.
+
+Instead of immediately running API commands, you will inspect the governance configuration and understand what happens at each stage of a governed invocation.
+
+By the end, you should understand how to distinguish:
+
+- **Identity:** Who or what is making the request?
+- **Operation:** What action is the agent attempting?
+- **Policy decision:** Should this action be permitted, denied, or reviewed?
+- **Admission:** Can the request proceed toward execution?
+- **Dispatch:** Is the invocation sent to the target system?
+- **Execution:** What did the external system do?
+- **Outcome verification:** Did the intended business result actually happen?
+
+**Expected result:** You will be able to trace the conceptual lifecycle of a governed operation and identify the evidence you would need to verify each stage.
+
+**Expected time:** 25–30 minutes.
+
+---
+
+## Understand the scenario before opening the repository
+
+Imagine an AI coding agent working on a software project.
+
+The agent needs to inspect a file named `README.md` in a workspace. Instead of directly connecting to a filesystem tool, the agent requests a governed operation through the Synentra runtime.
+
+The request is conceptually:
+
+> Read the README file in my workspace.
+
+That sounds simple, but a runtime responsible for governance needs to answer several questions before the request can proceed.
+
+- Which agent or principal is making the request?
+- Is that identity recognized?
+- Which operation is being requested?
+- Is that operation available to this principal?
+- What restrictions apply?
+- Does the operation require approval?
+- If approved, can the invocation be dispatched to the external system?
+- What did the external system return?
+- Was the intended result actually achieved?
+
+This is the problem we will trace.
+
+### The conceptual lifecycle
+
+```mermaid
+flowchart TD
+    A[AI Agent] --> B[Identity Resolution]
+    B --> C[Operation & Context]
+    C --> D[Policy Evaluation]
+
+    D -->|DENY| E[Stop]
+    D -->|REVIEW| F[Approval]
+    F --> G[Revalidation]
+    G --> H[Admission / Execution]
+    D -->|ALLOW| H
+
+    H --> I[Dispatch]
+    I --> J[External MCP Server]
+    J --> K[Execution Evidence]
+    K --> L[Outcome Verification]
+
+    class D decision
+    class E deny
+    class F,G review
+    class H,I execution
+    class J external
+    class K,L evidence
+
+    classDef decision fill:#263449,stroke:#60A5FA,color:#fff
+    classDef deny fill:#451A1A,stroke:#EF4444,color:#fff
+    classDef review fill:#453515,stroke:#F59E0B,color:#fff
+    classDef execution fill:#153B32,stroke:#34D399,color:#fff
+    classDef external fill:#27243D,stroke:#A78BFA,color:#fff
+    classDef evidence fill:#1F2937,stroke:#94A3B8,color:#fff
+```
+
+This diagram is a conceptual representation of the governance lifecycle. It is not a verified runtime trace or a claim that every stage is implemented in precisely this sequence in every Synentra release.
+
+---
+
+## Prerequisites for a future executable exercise
+
+This walkthrough does not execute an API invocation. Before converting it into a hands-on exercise, the environment would need:
+
+- A pinned Synentra release or commit.
+- The .NET 10 SDK, if required by the pinned release.
+- A configured development identity provider.
+- Authorized test principals and verified identity mappings.
+- Persistence and startup configuration.
+- A configured secret provider and credential binding.
+- A separately operated MCP server implementing the sample tool.
+- A synthetic test workspace.
+- Appropriate outbound network restrictions.
+- Verified runtime routes, request schemas and response schemas for the selected version.
+
+:::warning
+Do not substitute production credentials, real sensitive files, or unrestricted outbound network access for the synthetic environment.
+:::
+
+---
+
+## Step 1 — Inspect the governance sample
+
+Open the sample configuration: [**filesystem-standard.yml**](https://github.com/synentra/synentra/blob/main/samples/v2/filesystem-standard/filesystem-standard.yml)
+
+Start by looking at the document as a whole. Don't try to understand every field immediately.
+
+The sample uses the following document structure:
+
+```yaml
+apiVersion: synentra.io/v2alpha2
+kind: GovernanceBundle
+```
+
+### What is a GovernanceBundle?
+
+The sample is structured as a `GovernanceBundle`.
+
+For this walkthrough, think of it as the configuration document describing the governance components that work together to define how selected operations, targets, profiles, and policies are configured.
+
+As you inspect the file, locate the following sections or elements:
+
+| Element | What to investigate |
+|---|---|
+| `apiVersion` | Which schema version does the sample declare? |
+| `kind` | What kind of configuration document is this? |
+| Metadata | What identifies or describes the bundle? |
+| Profiles | What configuration or constraints are associated with the profile? |
+| Targets | Which external systems or integrations are referenced? |
+| Operations | Which logical actions are defined? |
+| Bindings | How are logical operations connected to target-specific implementations? |
+| Policies | Under which conditions are operations permitted or restricted? |
+
+### Your checkpoint
+
+Before moving forward, answer these questions using the sample itself:
+
+- Which API version does the document declare?
+- What kind of object is it?
+- Where are the targets defined?
+- Where are the operations defined?
+- Where are the policies defined?
+
+You don't need to understand the complete schema yet. The goal is to recognize the configuration's structure.
+
+---
+
+## Step 2 — Understand the target
+
+Find the target named:
+
+`filesystem-mcp`
+
+The sample references the MCP adapter through:
+
+`adapterRef: adapter/mcp`
+
+### What is a target?
+
+A target represents the system to which an operation is ultimately associated or routed, according to the configuration.
+
+In this example, the filesystem integration is represented by an external MCP target.
+
+The important distinction is that **Synentra is not the filesystem server itself**.
+
+The target represents the integration boundary. The actual MCP server is a separately operated component responsible for implementing and performing the requested operation.
+
+Conceptually:
+
+```text
+AI Agent
+    |
+    v
+Synentra Runtime
+    |
+    v
+Governed Operation
+    |
+    v
+MCP Target / Binding
+    |
+    v
+External MCP Server
+    |
+    v
+Filesystem
+```
+
+The diagram illustrates the separation of responsibilities. It does not establish that every deployment uses this exact topology.
+
+### What should you inspect?
+
+Within the target configuration, investigate:
+
+- The target identifier.
+- The adapter reference.
+- The endpoint configuration.
+- The credential or secret binding.
+- Any relevant target-specific configuration.
+
+If an endpoint is illustrative, don't treat it as a working endpoint.
+
+Replace illustrative values only in a properly secured test environment with a target you control.
+
+### Your checkpoint
+
+Answer these questions:
+
+- What is the target called?
+- Which adapter does it reference?
+- Where is the endpoint represented?
+- Where is credential binding represented?
+- Is the target an actual running server, or merely a configuration reference?
+
+The final question matters: configuration describing a target is not proof that the target is available or operational.
+
+---
+
+## Step 3 — Understand the operation
+
+Find the operation:
+
+`filesystem.read_file`
+
+### What is an operation?
+
+An operation represents the logical action that the agent is requesting.
+
+In our scenario, the agent is not asking Synentra to execute an arbitrary command. It is requesting a defined operation that has a contract and associated governance configuration.
+
+The sample describes `filesystem.read_file` as a read-oriented operation, with a path input, request/response behavior, and references to its profile or policy configuration.
+
+The operation name is important because it provides a canonical identity for the requested action.
+
+Instead of treating every underlying tool invocation as an unrelated action, the governance configuration can refer to a defined operation.
+
+### Why does this distinction matter?
+
+Consider two requests:
+
+- `filesystem.read_file`
+- `filesystem.delete_file`
+
+Both may interact with the same filesystem, but they have materially different effects.
+
+Reading a file is generally a non-mutating action. Deleting a file changes the state of the target.
+
+A governance model can therefore apply different policies to different operations.
+
+However, an operation's declared contract does not replace validation performed by the target system. A filesystem server still needs to validate the requested path, permissions, and other relevant constraints.
+
+### Your checkpoint
+
+Locate the operation definition and inspect:
+
+- Its canonical name.
+- Its description.
+- Its input contract.
+- Its request/response definition.
+- Its profile or policy reference.
+
+Don't assume that the operation's declared characteristics automatically enforce restrictions on the external filesystem.
+
+---
+
+## Step 4 — Understand the binding
+
+Find the binding:
+
+`filesystem-read-mcp`
+
+The sample connects the canonical operation:
+
+`filesystem.read_file`
+
+to the MCP tool:
+
+`read_file`
+
+### What is a binding?
+
+The binding represents the connection between the logical operation defined in the governance configuration and the target-specific implementation.
+
+Conceptually:
+
+| Governance layer | Example |
+|---|---|
+| Canonical operation | `filesystem.read_file` |
+| Target | `filesystem-mcp` |
+| Binding | `filesystem-read-mcp` |
+| Target-side MCP tool | `read_file` |
+
+The operation and binding are not interchangeable.
+
+The canonical operation describes what is being requested from the governance perspective. The binding connects that operation to a specific implementation on the target side.
+
+This distinction is useful when different target implementations provide equivalent capabilities, or when governance configuration needs to describe operations independently from the details of the underlying integration.
+
+That is a conceptual benefit of separating the contract from the implementation; it should not be interpreted as a claim that every such deployment pattern is supported or verified in the current release.
+
+### Your checkpoint
+
+Find the binding and verify from the sample:
+
+- Which operation does it reference?
+- Which target does it associate with?
+- Which MCP tool name is configured?
+
+You should now be able to trace the relationship:
+
+`filesystem.read_file` → binding → MCP `read_file`
+
+---
+
+## Step 5 — Understand policy evaluation
+
+Now inspect the policy associated with the sample operation.
+
+The sample includes a policy that explicitly matches:
+
+- `coding-agent`
+- `filesystem.read_file`
+
+It also includes deny-default behavior configured in the example.
+
+### What does policy evaluation mean?
+
+Policy evaluation is the point at which the governance configuration is used to determine whether a particular request can proceed under the applicable conditions.
+
+A conceptual evaluation might consider:
+
+- The resolved principal.
+- The canonical operation.
+- The applicable policy.
+- The context of the request.
+- Configured restrictions.
+
+The sample provides specific policy configuration. Those details should not be generalized into universal behavior for every Synentra deployment.
+
+### The three conceptual decisions
+
+#### ALLOW
+
+An ALLOW decision indicates that the request has been permitted to progress according to the applicable policy.
+
+It does not independently prove that:
+
+- The target is available.
+- The invocation was dispatched.
+- The external system executed the operation.
+- The upstream system returned a successful response.
+- The intended business result occurred.
+
+#### REVIEW
+
+A REVIEW decision represents a request that requires an additional approval step before it can proceed.
+
+In a review flow, approval should not be treated as a permanent authorization for an unrestricted future action.
+
+The relevant context and policy should be revalidated before resuming the governed request, according to the actual runtime behavior of the pinned release.
+
+#### DENY
+
+A DENY decision means the governed request is not permitted to proceed.
+
+For the denied invocation, dispatch should not proceed.
+
+The target should not receive the governed invocation that has been denied.
+
+### Your checkpoint
+
+Inspect the sample policy and answer:
+
+- Which principal is explicitly matched?
+- Which operation is explicitly matched?
+- What behavior is configured when the policy does not match?
+- Is the deletion operation governed by the same policy or a separate review policy?
+
+The last question is important. The sample includes a separate review policy for the deletion operation. Don't assume read and delete operations share identical governance rules.
+
+---
+
+## Step 6 — Understand identity
+
+Before the runtime can apply the relevant policy to an invocation, the identity of the caller must be resolved appropriately.
+
+### What does identity resolution mean?
+
+Identity resolution is the process of determining which principal is associated with the incoming request.
+
+In a real deployment, this depends on the selected authentication mechanism and its configuration.
+
+The relevant evidence may include:
+
+- The configured identity provider.
+- The authenticated identity.
+- The principal resolution process.
+- Relevant claims or scopes.
+- The policy's principal matching rules.
+
+### Why identity matters
+
+Imagine two agents attempting the same operation:
+
+| Agent | Requested operation |
+|---|---|
+| `coding-agent` | `filesystem.read_file` |
+| `untrusted-agent` | `filesystem.read_file` |
+
+The operation is the same, but the identity is different.
+
+If the policy is designed to match a particular principal, the outcome may differ depending on the resolved identity and the applicable configuration.
+
+The identity should not be inferred from user-supplied operation arguments.
+
+### Your checkpoint
+
+For a future executable exercise, verify:
+
+- Which identity provider is configured?
+- How is the principal resolved?
+- Which claims or scopes are relevant?
+- How does the policy match that principal?
+- Which configuration or logs provide evidence of the resolved identity?
+
+The exact claim mapping and authentication request should be verified against the selected release. They are not supplied here as fabricated commands or payloads.
+
+---
+
+## Step 7 — Follow the invocation lifecycle
+
+Now combine the components you've inspected.
+
+The following lifecycle is a conceptual walkthrough, not a verified execution trace.
+
+### Stage A — The agent requests an operation
+
+The agent requests:
+
+`filesystem.read_file`
+
+The request is associated with a defined operation rather than being treated as an unrestricted action.
+
+### Stage B — Identity is resolved
+
+The runtime establishes the relevant principal using the configured authentication and identity resolution mechanisms.
+
+The policy evaluation needs the appropriate identity context.
+
+### Stage C — Context and policy are evaluated
+
+The runtime evaluates the applicable governance configuration.
+
+The result may conceptually be:
+
+- ALLOW
+- REVIEW
+- DENY
+
+### Stage D — The decision determines the next step
+
+**DENY**
+
+The governed invocation stops. The denied request is not dispatched.
+
+**REVIEW**
+
+The invocation remains pending the required approval. Approval is followed by the relevant revalidation before resumption.
+
+**ALLOW**
+
+The invocation may progress toward admission and execution, subject to the relevant runtime and target constraints.
+
+### Stage E — Admission and execution
+
+Admission and execution are not the same as policy evaluation.
+
+A policy decision may permit progression, but the runtime still needs to handle the invocation according to its execution lifecycle.
+
+Admission and execution can involve constraints or conditions beyond the initial policy decision.
+
+The precise implementation details should be verified against the pinned release.
+
+### Stage F — Dispatch
+
+The invocation is sent toward the configured target implementation.
+
+At this point, the distinction between governance and the external system becomes especially important.
+
+Synentra governs the invocation through its configured runtime behavior. The external MCP server performs the operation it implements.
+
+### Stage G — The upstream system responds
+
+The external system may:
+
+- Return a successful response.
+- Return an error.
+- Reject the request.
+- Fail to respond within the relevant timeout.
+- Perform an action but leave the caller uncertain about the result.
+
+These are execution-level possibilities, not policy decisions.
+
+### Stage H — Evidence is recorded
+
+Relevant evidence may include the decision, execution state, dispatch attempt, upstream response, and retained data.
+
+The exact records and their fields must be verified against the selected release and configuration.
+
+### Stage I — The outcome is verified
+
+Finally, determine whether the intended result actually occurred.
+
+For example:
+
+> Did the agent actually obtain the expected file contents?
+
+Or, for a mutating operation:
+
+> Was the intended change actually applied?
+
+This is a separate question from whether the request was permitted or whether the upstream server returned a successful HTTP status.
+
+---
+
+## Step 8 — Separate the evidence
+
+A governed invocation is easier to understand when its evidence is separated into distinct categories.
+
+| Evidence | Question it answers |
+|---|---|
+| Principal | Who made the request? |
+| Operation | What action was requested? |
+| Policy decision | Was the request permitted, denied, or held for review? |
+| Admission | Was the request admitted to the execution process? |
+| Dispatch attempt | Was the invocation sent to the target? |
+| Execution state | What is known about the execution lifecycle? |
+| Upstream HTTP status | What status did the upstream HTTP layer return, if applicable and captured? |
+| Retained response | Which response fields or data were actually retained? |
+| Outcome verification | Was the intended result independently verified? |
+
+### Why this separation matters
+
+A successful policy decision is not proof of execution.
+
+An execution attempt is not proof of success.
+
+An upstream response is not necessarily proof of the intended business outcome.
+
+A retained response may be incomplete.
+
+A timeout may leave the execution outcome uncertain.
+
+These distinctions are essential when debugging, auditing, or designing reliable agent workflows.
+
+---
+
+## Step 9 — Interpret the expected observations
+
+These observations are conceptual scenarios, not fabricated API responses or claims of executed tests.
+
+### Scenario 1 — An explicitly permitted read
+
+A request for `filesystem.read_file` matches the relevant policy.
+
+**Expected conceptual behavior:** the request may progress toward admission and execution.
+
+**What to investigate:** the decision evidence, admission state, dispatch evidence, upstream response, and whether the returned content matches the intended file.
+
+### Scenario 2 — An operation requiring review
+
+A request matches a review-required policy.
+
+**Expected conceptual behavior:** the invocation remains paused pending the required review.
+
+**What to investigate:** the review state, reviewer authority, approval evidence, and revalidation behavior before resumption.
+
+### Scenario 3 — A denied operation
+
+A request does not satisfy the applicable policy.
+
+**Expected conceptual behavior:** the governed request is denied and is not dispatched.
+
+**What to investigate:** the resolved principal, requested operation, active policy, restrictions, and decision evidence.
+
+### Scenario 4 — An upstream error
+
+The policy permits progression, but the external MCP server returns an error.
+
+**Expected conceptual behavior:** the policy decision and execution result remain distinct.
+
+**What to investigate:** dispatch evidence, execution state, upstream response, retained response data, and whether any partial effect occurred.
+
+### Scenario 5 — A timeout after dispatch
+
+The request is dispatched, but the runtime does not receive a definitive response within the expected time.
+
+**Expected conceptual behavior:** the result may be uncertain.
+
+**What to investigate:** the execution state, available upstream evidence, and whether the external system performed the operation.
+
+For a mutating operation, avoid blindly retrying. Reconcile the upstream effect before deciding whether another invocation is safe.
+
+### Scenario 6 — A missing response body
+
+The upstream system may have returned data that was not retained.
+
+**Expected conceptual behavior:** the absence of retained response content does not necessarily mean that the upstream system returned no content.
+
+**What to investigate:** response-retention settings and available execution evidence.
+
+---
+
+## Troubleshooting guide
+
+| Symptom | What to investigate |
+|---|---|
+| Target unreachable | MCP service availability, configured endpoint, network connectivity, target-side logs |
+| Policy denial | Resolved principal, operation identifier, active bundle, policy match, restrictions |
+| Review pending | Review requirements, reviewer authority, approval state, resume/revalidation behavior |
+| Timeout | Dispatch evidence, execution state, upstream reconciliation before retry |
+| Missing response body | Response-retention configuration and available evidence |
+| Unexpected operation mapping | Canonical operation, binding configuration, target tool name |
+| Unexpected identity | Authentication configuration, principal resolution, claims/scopes and policy matching |
+
+This table is a diagnostic guide, not a claim that every listed field or log is available in every release.
+
+---
+
+## Frequently asked questions
+
+### Does ALLOW mean the operation succeeded?
+
+No. ALLOW permits the request to progress according to the applicable governance configuration. It does not independently establish execution or business success.
+
+### Is the MCP filesystem server built into Synentra?
+
+The sample references an external MCP target. The filesystem MCP server is separately operated.
+
+### Does HTTP 200 prove that the intended business outcome occurred?
+
+No. HTTP status and business outcome are separate pieces of evidence.
+
+### Does approval automatically mean a reviewed request can execute without further checks?
+
+Approval should not be treated as permanent or unrestricted authorization. The relevant context and policy should be revalidated before resumption, according to the behavior of the selected release.
+
+### Can an uncertain operation be blindly retried?
+
+No. Especially for mutating operations, a timeout can leave the outcome uncertain. Reconcile the upstream effect and evaluate retry safety before retrying.
+
+### Does a missing retained response mean the operation did not happen?
+
+Not necessarily. Response-retention settings may omit response content. Execution evidence and upstream reconciliation may still be necessary.
+
+### Does the governance configuration replace target-side security?
+
+No. The external system still needs appropriate validation, permissions, security controls, and operational safeguards.
+
+---
+
+## Cleanup and security considerations
+
+For a future hands-on exercise:
+
+- Use synthetic data.
+- Use a dedicated test workspace.
+- Restrict outbound connectivity.
+- Avoid production credentials.
+- Remove temporary credentials after testing.
+- Revoke temporary grants.
+- Keep secrets out of logs.
+- Review retained responses for sensitive content.
+- Preserve relevant audit evidence.
+- Reconcile uncertain mutating operations before retrying.
+
+---
+
+## What must be verified before this becomes an executable tutorial?
+
+This walkthrough deliberately avoids invented commands or payloads.
+
+Before publishing an executable version, verify all of the following against a pinned release:
+
+- [ ] Exact repository commit or release tag.
+- [ ] Exact API routes and methods.
+- [ ] Request and response schemas.
+- [ ] Authentication mechanism and identity mapping.
+- [ ] Startup configuration.
+- [ ] Persistence configuration.
+- [ ] LocalVault configuration and lifecycle.
+- [ ] Secret provider and credential binding.
+- [ ] MCP target fixture.
+- [ ] Filesystem resource resolution and path restrictions.
+- [ ] Policy evaluation behavior.
+- [ ] Review and revalidation behavior.
+- [ ] Execution and admission lifecycle.
+- [ ] Response-retention configuration.
+- [ ] Test expectations.
+- [ ] End-to-end invocation.
+- [ ] Outcome verification.
+- [ ] Cleanup procedures.
+
+Only after these items are verified and the exercise is actually executed should the document be presented as an executable tutorial.
+
+---
+
+## Conclusion
+
+The goal of runtime governance is not simply to decide whether an agent is allowed to use a tool.
+
+A governed invocation involves multiple distinct questions: who is requesting the operation, what operation is being requested, which policy applies, whether the request can proceed, whether it is dispatched, what the external system does, and whether the intended outcome is verified.
+
+Keeping those stages distinct makes agent integrations easier to reason about, investigate, and govern.
+
+**Explore Synentra:** [Review the Synentra repository](https://github.com/synentra/synentra).

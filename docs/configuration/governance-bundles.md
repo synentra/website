@@ -13,6 +13,8 @@ A GovernanceBundle versions the operations and rules active in Synentra. It is a
 ```yaml
 apiVersion: synentra.io/v2alpha2
 kind: GovernanceBundle
+security:
+  requireHttps: false
 metadata:
   name: quickstart
   version: "1.0.0"
@@ -20,7 +22,7 @@ spec:
   profiles: []
   targets: []
   operations: []
-  bindings: []
+  operationBindings: []
   restrictions: []
   policies: []
 ```

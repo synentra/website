@@ -6,7 +6,7 @@ slug: "/quickstart/first-invocation"
 description: "Register a Bundle and Make a Request — Synentra v2 documentation."
 ---
 
-Complete [local setup](local-development) first. Commands below run from this documentation package and use Bash with curl. In PowerShell, use `curl.exe` and its native argument continuation rules, or the included REST request file.
+Complete [run-synentra-with-docker setup](run-synentra-with-docker) first. Commands below run from this documentation package and use Bash with curl. In PowerShell, use `curl.exe` and its native argument continuation rules, or the included REST request file.
 
 ## 1. Prepare tokens
 

@@ -7,7 +7,7 @@ const repository = 'https://github.com/synentra/synentra';
 const groups = [
   {title: 'Explore', links: [
     ['Getting started', '/docs/getting-started'],
-    ['QuickStart', '/docs/quickstart/local-development'],
+    ['QuickStart', '/docs/quickstart/run-synentra-with-docker'],
     ['Architecture', '/docs/architecture/system-overview'],
     ['API reference', '/docs/reference/api/overview'],
   ]},
