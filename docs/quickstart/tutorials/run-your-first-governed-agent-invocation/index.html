@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-quickstart/tutorials/run-your-first-governed-agent-invocation" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Run Your First Governed Agent Invocation | Synentra</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://synentra.io/img/banner.png"><meta data-rh="true" name="twitter:image" content="https://synentra.io/img/banner.png"><meta data-rh="true" property="og:url" content="https://synentra.io/docs/quickstart/tutorials/run-your-first-governed-agent-invocation"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Run Your First Governed Agent Invocation | Synentra"><meta data-rh="true" name="description" content="Run Your First Governed Agent Invocation: Identity, Policy, Execution, and Outcome"><meta data-rh="true" property="og:description" content="Run Your First Governed Agent Invocation: Identity, Policy, Execution, and Outcome"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://synentra.io/docs/quickstart/tutorials/run-your-first-governed-agent-invocation"><link data-rh="true" rel="alternate" href="https://synentra.io/docs/quickstart/tutorials/run-your-first-governed-agent-invocation" hreflang="en"><link data-rh="true" rel="alternate" href="https://synentra.io/docs/quickstart/tutorials/run-your-first-governed-agent-invocation" hreflang="x-default"><link data-rh="true" rel="preconnect" href="https://8C6G7HGXQ8-dsn.algolia.net" crossorigin="anonymous"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"QuickStart","item":"https://synentra.io/docs/quickstart"},{"@type":"ListItem","position":2,"name":"Tutorials","item":"https://synentra.io/docs/tutorials"},{"@type":"ListItem","position":3,"name":"Run Your First Governed Agent Invocation","item":"https://synentra.io/docs/quickstart/tutorials/run-your-first-governed-agent-invocation"}]}</script><link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="Synentra RSS Feed">
+<link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="Synentra Atom Feed">
+
+
+
+
+<link rel="search" type="application/opensearchdescription+xml" title="Synentra" href="/opensearch.xml">
+<link rel="preconnect" href="https://www.google-analytics.com">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD4R0EG3EP"></script>
+<script>function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-XD4R0EG3EP",{anonymize_ip:!0})</script><link rel="stylesheet" href="/assets/css/styles.a198b9e7.css">
+<script src="/assets/js/runtime~main.8367e229.js" defer="defer"></script>
+<script src="/assets/js/main.1f0b055a.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/img/logo.png"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/"><div class="navbar__logo"><img src="/img/logo.png" alt="Synentra Logo" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/img/logo.png" alt="Synentra Logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Synentra</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/">Docs</a><a class="navbar__item navbar__link" href="/blog">Blog</a><a class="navbar__item navbar__link" href="/docs/reference/api">API Reference</a><a class="navbar__item navbar__link" href="/docs/integrations">Integrations</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Community</a><ul class="dropdown__menu"><li><a href="https://github.com/synentra/synentra/discussions" target="_blank" rel="noopener noreferrer" class="dropdown__link">GitHub Discussions<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li><a href="https://discord.synentra.io/" target="_blank" rel="noopener noreferrer" class="dropdown__link">Discord<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li><a href="https://www.linkedin.com/company/synentra" target="_blank" rel="noopener noreferrer" class="dropdown__link">Linkedin<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a aria-current="page" class="navbar__link active" aria-haspopup="true" aria-expanded="false" role="button" href="/docs/quickstart/tutorials/run-your-first-governed-agent-invocation">2.0.x (Latest)</a><ul class="dropdown__menu"><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/docs/quickstart/tutorials/run-your-first-governed-agent-invocation">2.0.x (Latest)</a></li><li><a class="dropdown__link" href="/docs/1.0.0/">1.0.x</a></li></ul></div><a href="https://discord.synentra.io/" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link button button--primary button--md button-discord">Join our Discord</a><a href="https://github.com/synentra/synentra" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><button type="button" class="DocSearch DocSearch-Button" aria-label="Search (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">Search</span></span><span class="DocSearch-Button-Keys"></span></button></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/"><span class="linkLabel_WmDU">Overview</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/getting-started"><span class="linkLabel_WmDU">Getting Started</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/docs/concepts"><span class="categoryLinkLabel_W154">Concepts</span></a><button aria-label="Expand sidebar category &#x27;Concepts&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" href="/docs/quickstart"><span class="categoryLinkLabel_W154">QuickStart</span></a><button aria-label="Collapse sidebar category &#x27;QuickStart&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/quickstart/run-synentra-with-docker"><span class="linkLabel_WmDU">Run with Docker</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/quickstart/first-invocation"><span class="linkLabel_WmDU">Register a Bundle and Make a Request</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/quickstart/review-workflow"><span class="linkLabel_WmDU">Try Human Review</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/quickstart/publishing-docs"><span class="linkLabel_WmDU">Build and Publish the Documentation</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" tabindex="0" href="/docs/tutorials"><span class="categoryLinkLabel_W154">Tutorials</span></a><button aria-label="Collapse sidebar category &#x27;Tutorials&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/docs/quickstart/tutorials/run-your-first-governed-agent-invocation"><span class="linkLabel_WmDU">Run Your First Governed Agent Invocation</span></a></li></ul></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/docs/architecture"><span class="categoryLinkLabel_W154">Architecture</span></a><button aria-label="Expand sidebar category &#x27;Architecture&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/docs/configuration"><span class="categoryLinkLabel_W154">Configuration</span></a><button aria-label="Expand sidebar category &#x27;Configuration&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/docs/reference"><span class="categoryLinkLabel_W154">Reference</span></a><button aria-label="Expand sidebar category &#x27;Reference&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/docs/integrations"><span class="categoryLinkLabel_W154">Integrations</span></a><button aria-label="Expand sidebar category &#x27;Integrations&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/docs/contributing"><span class="categoryLinkLabel_W154">Contributing</span></a><button aria-label="Expand sidebar category &#x27;Contributing&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/docs/quickstart"><span>QuickStart</span></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/docs/tutorials"><span>Tutorials</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Run Your First Governed Agent Invocation</span></li></ul></nav><span class="theme-doc-version-badge badge badge--secondary">Version: 2.0.x (Latest)</span><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Run Your First Governed Agent Invocation</h1></header><p>In this walkthrough, you will follow a hypothetical AI coding agent as it attempts to read a file through Synentra v2.</p>
+<p>Instead of immediately running API commands, you will inspect the governance configuration and understand what happens at each stage of a governed invocation.</p>
+<p>By the end, you should understand how to distinguish:</p>
+<ul>
+<li class=""><strong>Identity:</strong> Who or what is making the request?</li>
+<li class=""><strong>Operation:</strong> What action is the agent attempting?</li>
+<li class=""><strong>Policy decision:</strong> Should this action be permitted, denied, or reviewed?</li>
+<li class=""><strong>Admission:</strong> Can the request proceed toward execution?</li>
+<li class=""><strong>Dispatch:</strong> Is the invocation sent to the target system?</li>
+<li class=""><strong>Execution:</strong> What did the external system do?</li>
+<li class=""><strong>Outcome verification:</strong> Did the intended business result actually happen?</li>
+</ul>
+<p><strong>Expected result:</strong> You will be able to trace the conceptual lifecycle of a governed operation and identify the evidence you would need to verify each stage.</p>
+<p><strong>Expected time:</strong> 25–30 minutes.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="understand-the-scenario-before-opening-the-repository">Understand the scenario before opening the repository<a href="#understand-the-scenario-before-opening-the-repository" class="hash-link" aria-label="Direct link to Understand the scenario before opening the repository" title="Direct link to Understand the scenario before opening the repository" translate="no">​</a></h2>
+<p>Imagine an AI coding agent working on a software project.</p>
+<p>The agent needs to inspect a file named <code>README.md</code> in a workspace. Instead of directly connecting to a filesystem tool, the agent requests a governed operation through the Synentra runtime.</p>
+<p>The request is conceptually:</p>
+<blockquote>
+<p>Read the README file in my workspace.</p>
+</blockquote>
+<p>That sounds simple, but a runtime responsible for governance needs to answer several questions before the request can proceed.</p>
+<ul>
+<li class="">Which agent or principal is making the request?</li>
+<li class="">Is that identity recognized?</li>
+<li class="">Which operation is being requested?</li>
+<li class="">Is that operation available to this principal?</li>
+<li class="">What restrictions apply?</li>
+<li class="">Does the operation require approval?</li>
+<li class="">If approved, can the invocation be dispatched to the external system?</li>
+<li class="">What did the external system return?</li>
+<li class="">Was the intended result actually achieved?</li>
+</ul>
+<p>This is the problem we will trace.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-conceptual-lifecycle">The conceptual lifecycle<a href="#the-conceptual-lifecycle" class="hash-link" aria-label="Direct link to The conceptual lifecycle" title="Direct link to The conceptual lifecycle" translate="no">​</a></h3>
+<!-- -->
+<p>This diagram is a conceptual representation of the governance lifecycle. It is not a verified runtime trace or a claim that every stage is implemented in precisely this sequence in every Synentra release.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="prerequisites-for-a-future-executable-exercise">Prerequisites for a future executable exercise<a href="#prerequisites-for-a-future-executable-exercise" class="hash-link" aria-label="Direct link to Prerequisites for a future executable exercise" title="Direct link to Prerequisites for a future executable exercise" translate="no">​</a></h2>
+<p>This walkthrough does not execute an API invocation. Before converting it into a hands-on exercise, the environment would need:</p>
+<ul>
+<li class="">A pinned Synentra release or commit.</li>
+<li class="">The .NET 10 SDK, if required by the pinned release.</li>
+<li class="">A configured development identity provider.</li>
+<li class="">Authorized test principals and verified identity mappings.</li>
+<li class="">Persistence and startup configuration.</li>
+<li class="">A configured secret provider and credential binding.</li>
+<li class="">A separately operated MCP server implementing the sample tool.</li>
+<li class="">A synthetic test workspace.</li>
+<li class="">Appropriate outbound network restrictions.</li>
+<li class="">Verified runtime routes, request schemas and response schemas for the selected version.</li>
+</ul>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>warning</div><div class="admonitionContent_BuS1"><p>Do not substitute production credentials, real sensitive files, or unrestricted outbound network access for the synthetic environment.</p></div></div>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-1--inspect-the-governance-sample">Step 1 — Inspect the governance sample<a href="#step-1--inspect-the-governance-sample" class="hash-link" aria-label="Direct link to Step 1 — Inspect the governance sample" title="Direct link to Step 1 — Inspect the governance sample" translate="no">​</a></h2>
+<p>Open the sample configuration: <a href="https://github.com/synentra/synentra/blob/main/samples/v2/filesystem-standard/filesystem-standard.yml" target="_blank" rel="noopener noreferrer" class=""><strong>filesystem-standard.yml</strong></a></p>
+<p>Start by looking at the document as a whole. Don&#x27;t try to understand every field immediately.</p>
+<p>The sample uses the following document structure:</p>
+<div class="language-yaml codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-yaml codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token key atrule" style="color:#00a4db">apiVersion</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> synentra.io/v2alpha2</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token key atrule" style="color:#00a4db">kind</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> GovernanceBundle</span><br></div></code></pre></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-is-a-governancebundle">What is a GovernanceBundle?<a href="#what-is-a-governancebundle" class="hash-link" aria-label="Direct link to What is a GovernanceBundle?" title="Direct link to What is a GovernanceBundle?" translate="no">​</a></h3>
+<p>The sample is structured as a <code>GovernanceBundle</code>.</p>
+<p>For this walkthrough, think of it as the configuration document describing the governance components that work together to define how selected operations, targets, profiles, and policies are configured.</p>
+<p>As you inspect the file, locate the following sections or elements:</p>
+<table><thead><tr><th>Element</th><th>What to investigate</th></tr></thead><tbody><tr><td><code>apiVersion</code></td><td>Which schema version does the sample declare?</td></tr><tr><td><code>kind</code></td><td>What kind of configuration document is this?</td></tr><tr><td>Metadata</td><td>What identifies or describes the bundle?</td></tr><tr><td>Profiles</td><td>What configuration or constraints are associated with the profile?</td></tr><tr><td>Targets</td><td>Which external systems or integrations are referenced?</td></tr><tr><td>Operations</td><td>Which logical actions are defined?</td></tr><tr><td>Bindings</td><td>How are logical operations connected to target-specific implementations?</td></tr><tr><td>Policies</td><td>Under which conditions are operations permitted or restricted?</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="your-checkpoint">Your checkpoint<a href="#your-checkpoint" class="hash-link" aria-label="Direct link to Your checkpoint" title="Direct link to Your checkpoint" translate="no">​</a></h3>
+<p>Before moving forward, answer these questions using the sample itself:</p>
+<ul>
+<li class="">Which API version does the document declare?</li>
+<li class="">What kind of object is it?</li>
+<li class="">Where are the targets defined?</li>
+<li class="">Where are the operations defined?</li>
+<li class="">Where are the policies defined?</li>
+</ul>
+<p>You don&#x27;t need to understand the complete schema yet. The goal is to recognize the configuration&#x27;s structure.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-2--understand-the-target">Step 2 — Understand the target<a href="#step-2--understand-the-target" class="hash-link" aria-label="Direct link to Step 2 — Understand the target" title="Direct link to Step 2 — Understand the target" translate="no">​</a></h2>
+<p>Find the target named:</p>
+<p><code>filesystem-mcp</code></p>
+<p>The sample references the MCP adapter through:</p>
+<p><code>adapterRef: adapter/mcp</code></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-is-a-target">What is a target?<a href="#what-is-a-target" class="hash-link" aria-label="Direct link to What is a target?" title="Direct link to What is a target?" translate="no">​</a></h3>
+<p>A target represents the system to which an operation is ultimately associated or routed, according to the configuration.</p>
+<p>In this example, the filesystem integration is represented by an external MCP target.</p>
+<p>The important distinction is that <strong>Synentra is not the filesystem server itself</strong>.</p>
+<p>The target represents the integration boundary. The actual MCP server is a separately operated component responsible for implementing and performing the requested operation.</p>
+<p>Conceptually:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">AI Agent</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    |</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    v</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Synentra Runtime</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    |</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    v</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Governed Operation</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    |</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    v</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">MCP Target / Binding</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    |</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    v</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">External MCP Server</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    |</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    v</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Filesystem</span><br></div></code></pre></div></div>
+<p>The diagram illustrates the separation of responsibilities. It does not establish that every deployment uses this exact topology.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-should-you-inspect">What should you inspect?<a href="#what-should-you-inspect" class="hash-link" aria-label="Direct link to What should you inspect?" title="Direct link to What should you inspect?" translate="no">​</a></h3>
+<p>Within the target configuration, investigate:</p>
+<ul>
+<li class="">The target identifier.</li>
+<li class="">The adapter reference.</li>
+<li class="">The endpoint configuration.</li>
+<li class="">The credential or secret binding.</li>
+<li class="">Any relevant target-specific configuration.</li>
+</ul>
+<p>If an endpoint is illustrative, don&#x27;t treat it as a working endpoint.</p>
+<p>Replace illustrative values only in a properly secured test environment with a target you control.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="your-checkpoint-1">Your checkpoint<a href="#your-checkpoint-1" class="hash-link" aria-label="Direct link to Your checkpoint" title="Direct link to Your checkpoint" translate="no">​</a></h3>
+<p>Answer these questions:</p>
+<ul>
+<li class="">What is the target called?</li>
+<li class="">Which adapter does it reference?</li>
+<li class="">Where is the endpoint represented?</li>
+<li class="">Where is credential binding represented?</li>
+<li class="">Is the target an actual running server, or merely a configuration reference?</li>
+</ul>
+<p>The final question matters: configuration describing a target is not proof that the target is available or operational.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-3--understand-the-operation">Step 3 — Understand the operation<a href="#step-3--understand-the-operation" class="hash-link" aria-label="Direct link to Step 3 — Understand the operation" title="Direct link to Step 3 — Understand the operation" translate="no">​</a></h2>
+<p>Find the operation:</p>
+<p><code>filesystem.read_file</code></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-is-an-operation">What is an operation?<a href="#what-is-an-operation" class="hash-link" aria-label="Direct link to What is an operation?" title="Direct link to What is an operation?" translate="no">​</a></h3>
+<p>An operation represents the logical action that the agent is requesting.</p>
+<p>In our scenario, the agent is not asking Synentra to execute an arbitrary command. It is requesting a defined operation that has a contract and associated governance configuration.</p>
+<p>The sample describes <code>filesystem.read_file</code> as a read-oriented operation, with a path input, request/response behavior, and references to its profile or policy configuration.</p>
+<p>The operation name is important because it provides a canonical identity for the requested action.</p>
+<p>Instead of treating every underlying tool invocation as an unrelated action, the governance configuration can refer to a defined operation.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-does-this-distinction-matter">Why does this distinction matter?<a href="#why-does-this-distinction-matter" class="hash-link" aria-label="Direct link to Why does this distinction matter?" title="Direct link to Why does this distinction matter?" translate="no">​</a></h3>
+<p>Consider two requests:</p>
+<ul>
+<li class=""><code>filesystem.read_file</code></li>
+<li class=""><code>filesystem.delete_file</code></li>
+</ul>
+<p>Both may interact with the same filesystem, but they have materially different effects.</p>
+<p>Reading a file is generally a non-mutating action. Deleting a file changes the state of the target.</p>
+<p>A governance model can therefore apply different policies to different operations.</p>
+<p>However, an operation&#x27;s declared contract does not replace validation performed by the target system. A filesystem server still needs to validate the requested path, permissions, and other relevant constraints.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="your-checkpoint-2">Your checkpoint<a href="#your-checkpoint-2" class="hash-link" aria-label="Direct link to Your checkpoint" title="Direct link to Your checkpoint" translate="no">​</a></h3>
+<p>Locate the operation definition and inspect:</p>
+<ul>
+<li class="">Its canonical name.</li>
+<li class="">Its description.</li>
+<li class="">Its input contract.</li>
+<li class="">Its request/response definition.</li>
+<li class="">Its profile or policy reference.</li>
+</ul>
+<p>Don&#x27;t assume that the operation&#x27;s declared characteristics automatically enforce restrictions on the external filesystem.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-4--understand-the-binding">Step 4 — Understand the binding<a href="#step-4--understand-the-binding" class="hash-link" aria-label="Direct link to Step 4 — Understand the binding" title="Direct link to Step 4 — Understand the binding" translate="no">​</a></h2>
+<p>Find the binding:</p>
+<p><code>filesystem-read-mcp</code></p>
+<p>The sample connects the canonical operation:</p>
+<p><code>filesystem.read_file</code></p>
+<p>to the MCP tool:</p>
+<p><code>read_file</code></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-is-a-binding">What is a binding?<a href="#what-is-a-binding" class="hash-link" aria-label="Direct link to What is a binding?" title="Direct link to What is a binding?" translate="no">​</a></h3>
+<p>The binding represents the connection between the logical operation defined in the governance configuration and the target-specific implementation.</p>
+<p>Conceptually:</p>
+<table><thead><tr><th>Governance layer</th><th>Example</th></tr></thead><tbody><tr><td>Canonical operation</td><td><code>filesystem.read_file</code></td></tr><tr><td>Target</td><td><code>filesystem-mcp</code></td></tr><tr><td>Binding</td><td><code>filesystem-read-mcp</code></td></tr><tr><td>Target-side MCP tool</td><td><code>read_file</code></td></tr></tbody></table>
+<p>The operation and binding are not interchangeable.</p>
+<p>The canonical operation describes what is being requested from the governance perspective. The binding connects that operation to a specific implementation on the target side.</p>
+<p>This distinction is useful when different target implementations provide equivalent capabilities, or when governance configuration needs to describe operations independently from the details of the underlying integration.</p>
+<p>That is a conceptual benefit of separating the contract from the implementation; it should not be interpreted as a claim that every such deployment pattern is supported or verified in the current release.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="your-checkpoint-3">Your checkpoint<a href="#your-checkpoint-3" class="hash-link" aria-label="Direct link to Your checkpoint" title="Direct link to Your checkpoint" translate="no">​</a></h3>
+<p>Find the binding and verify from the sample:</p>
+<ul>
+<li class="">Which operation does it reference?</li>
+<li class="">Which target does it associate with?</li>
+<li class="">Which MCP tool name is configured?</li>
+</ul>
+<p>You should now be able to trace the relationship:</p>
+<p><code>filesystem.read_file</code> → binding → MCP <code>read_file</code></p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-5--understand-policy-evaluation">Step 5 — Understand policy evaluation<a href="#step-5--understand-policy-evaluation" class="hash-link" aria-label="Direct link to Step 5 — Understand policy evaluation" title="Direct link to Step 5 — Understand policy evaluation" translate="no">​</a></h2>
+<p>Now inspect the policy associated with the sample operation.</p>
+<p>The sample includes a policy that explicitly matches:</p>
+<ul>
+<li class=""><code>coding-agent</code></li>
+<li class=""><code>filesystem.read_file</code></li>
+</ul>
+<p>It also includes deny-default behavior configured in the example.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-does-policy-evaluation-mean">What does policy evaluation mean?<a href="#what-does-policy-evaluation-mean" class="hash-link" aria-label="Direct link to What does policy evaluation mean?" title="Direct link to What does policy evaluation mean?" translate="no">​</a></h3>
+<p>Policy evaluation is the point at which the governance configuration is used to determine whether a particular request can proceed under the applicable conditions.</p>
+<p>A conceptual evaluation might consider:</p>
+<ul>
+<li class="">The resolved principal.</li>
+<li class="">The canonical operation.</li>
+<li class="">The applicable policy.</li>
+<li class="">The context of the request.</li>
+<li class="">Configured restrictions.</li>
+</ul>
+<p>The sample provides specific policy configuration. Those details should not be generalized into universal behavior for every Synentra deployment.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-three-conceptual-decisions">The three conceptual decisions<a href="#the-three-conceptual-decisions" class="hash-link" aria-label="Direct link to The three conceptual decisions" title="Direct link to The three conceptual decisions" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="allow">ALLOW<a href="#allow" class="hash-link" aria-label="Direct link to ALLOW" title="Direct link to ALLOW" translate="no">​</a></h4>
+<p>An ALLOW decision indicates that the request has been permitted to progress according to the applicable policy.</p>
+<p>It does not independently prove that:</p>
+<ul>
+<li class="">The target is available.</li>
+<li class="">The invocation was dispatched.</li>
+<li class="">The external system executed the operation.</li>
+<li class="">The upstream system returned a successful response.</li>
+<li class="">The intended business result occurred.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="review">REVIEW<a href="#review" class="hash-link" aria-label="Direct link to REVIEW" title="Direct link to REVIEW" translate="no">​</a></h4>
+<p>A REVIEW decision represents a request that requires an additional approval step before it can proceed.</p>
+<p>In a review flow, approval should not be treated as a permanent authorization for an unrestricted future action.</p>
+<p>The relevant context and policy should be revalidated before resuming the governed request, according to the actual runtime behavior of the pinned release.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="deny">DENY<a href="#deny" class="hash-link" aria-label="Direct link to DENY" title="Direct link to DENY" translate="no">​</a></h4>
+<p>A DENY decision means the governed request is not permitted to proceed.</p>
+<p>For the denied invocation, dispatch should not proceed.</p>
+<p>The target should not receive the governed invocation that has been denied.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="your-checkpoint-4">Your checkpoint<a href="#your-checkpoint-4" class="hash-link" aria-label="Direct link to Your checkpoint" title="Direct link to Your checkpoint" translate="no">​</a></h3>
+<p>Inspect the sample policy and answer:</p>
+<ul>
+<li class="">Which principal is explicitly matched?</li>
+<li class="">Which operation is explicitly matched?</li>
+<li class="">What behavior is configured when the policy does not match?</li>
+<li class="">Is the deletion operation governed by the same policy or a separate review policy?</li>
+</ul>
+<p>The last question is important. The sample includes a separate review policy for the deletion operation. Don&#x27;t assume read and delete operations share identical governance rules.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-6--understand-identity">Step 6 — Understand identity<a href="#step-6--understand-identity" class="hash-link" aria-label="Direct link to Step 6 — Understand identity" title="Direct link to Step 6 — Understand identity" translate="no">​</a></h2>
+<p>Before the runtime can apply the relevant policy to an invocation, the identity of the caller must be resolved appropriately.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-does-identity-resolution-mean">What does identity resolution mean?<a href="#what-does-identity-resolution-mean" class="hash-link" aria-label="Direct link to What does identity resolution mean?" title="Direct link to What does identity resolution mean?" translate="no">​</a></h3>
+<p>Identity resolution is the process of determining which principal is associated with the incoming request.</p>
+<p>In a real deployment, this depends on the selected authentication mechanism and its configuration.</p>
+<p>The relevant evidence may include:</p>
+<ul>
+<li class="">The configured identity provider.</li>
+<li class="">The authenticated identity.</li>
+<li class="">The principal resolution process.</li>
+<li class="">Relevant claims or scopes.</li>
+<li class="">The policy&#x27;s principal matching rules.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-identity-matters">Why identity matters<a href="#why-identity-matters" class="hash-link" aria-label="Direct link to Why identity matters" title="Direct link to Why identity matters" translate="no">​</a></h3>
+<p>Imagine two agents attempting the same operation:</p>
+<table><thead><tr><th>Agent</th><th>Requested operation</th></tr></thead><tbody><tr><td><code>coding-agent</code></td><td><code>filesystem.read_file</code></td></tr><tr><td><code>untrusted-agent</code></td><td><code>filesystem.read_file</code></td></tr></tbody></table>
+<p>The operation is the same, but the identity is different.</p>
+<p>If the policy is designed to match a particular principal, the outcome may differ depending on the resolved identity and the applicable configuration.</p>
+<p>The identity should not be inferred from user-supplied operation arguments.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="your-checkpoint-5">Your checkpoint<a href="#your-checkpoint-5" class="hash-link" aria-label="Direct link to Your checkpoint" title="Direct link to Your checkpoint" translate="no">​</a></h3>
+<p>For a future executable exercise, verify:</p>
+<ul>
+<li class="">Which identity provider is configured?</li>
+<li class="">How is the principal resolved?</li>
+<li class="">Which claims or scopes are relevant?</li>
+<li class="">How does the policy match that principal?</li>
+<li class="">Which configuration or logs provide evidence of the resolved identity?</li>
+</ul>
+<p>The exact claim mapping and authentication request should be verified against the selected release. They are not supplied here as fabricated commands or payloads.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-7--follow-the-invocation-lifecycle">Step 7 — Follow the invocation lifecycle<a href="#step-7--follow-the-invocation-lifecycle" class="hash-link" aria-label="Direct link to Step 7 — Follow the invocation lifecycle" title="Direct link to Step 7 — Follow the invocation lifecycle" translate="no">​</a></h2>
+<p>Now combine the components you&#x27;ve inspected.</p>
+<p>The following lifecycle is a conceptual walkthrough, not a verified execution trace.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="stage-a--the-agent-requests-an-operation">Stage A — The agent requests an operation<a href="#stage-a--the-agent-requests-an-operation" class="hash-link" aria-label="Direct link to Stage A — The agent requests an operation" title="Direct link to Stage A — The agent requests an operation" translate="no">​</a></h3>
+<p>The agent requests:</p>
+<p><code>filesystem.read_file</code></p>
+<p>The request is associated with a defined operation rather than being treated as an unrestricted action.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="stage-b--identity-is-resolved">Stage B — Identity is resolved<a href="#stage-b--identity-is-resolved" class="hash-link" aria-label="Direct link to Stage B — Identity is resolved" title="Direct link to Stage B — Identity is resolved" translate="no">​</a></h3>
+<p>The runtime establishes the relevant principal using the configured authentication and identity resolution mechanisms.</p>
+<p>The policy evaluation needs the appropriate identity context.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="stage-c--context-and-policy-are-evaluated">Stage C — Context and policy are evaluated<a href="#stage-c--context-and-policy-are-evaluated" class="hash-link" aria-label="Direct link to Stage C — Context and policy are evaluated" title="Direct link to Stage C — Context and policy are evaluated" translate="no">​</a></h3>
+<p>The runtime evaluates the applicable governance configuration.</p>
+<p>The result may conceptually be:</p>
+<ul>
+<li class="">ALLOW</li>
+<li class="">REVIEW</li>
+<li class="">DENY</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="stage-d--the-decision-determines-the-next-step">Stage D — The decision determines the next step<a href="#stage-d--the-decision-determines-the-next-step" class="hash-link" aria-label="Direct link to Stage D — The decision determines the next step" title="Direct link to Stage D — The decision determines the next step" translate="no">​</a></h3>
+<p><strong>DENY</strong></p>
+<p>The governed invocation stops. The denied request is not dispatched.</p>
+<p><strong>REVIEW</strong></p>
+<p>The invocation remains pending the required approval. Approval is followed by the relevant revalidation before resumption.</p>
+<p><strong>ALLOW</strong></p>
+<p>The invocation may progress toward admission and execution, subject to the relevant runtime and target constraints.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="stage-e--admission-and-execution">Stage E — Admission and execution<a href="#stage-e--admission-and-execution" class="hash-link" aria-label="Direct link to Stage E — Admission and execution" title="Direct link to Stage E — Admission and execution" translate="no">​</a></h3>
+<p>Admission and execution are not the same as policy evaluation.</p>
+<p>A policy decision may permit progression, but the runtime still needs to handle the invocation according to its execution lifecycle.</p>
+<p>Admission and execution can involve constraints or conditions beyond the initial policy decision.</p>
+<p>The precise implementation details should be verified against the pinned release.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="stage-f--dispatch">Stage F — Dispatch<a href="#stage-f--dispatch" class="hash-link" aria-label="Direct link to Stage F — Dispatch" title="Direct link to Stage F — Dispatch" translate="no">​</a></h3>
+<p>The invocation is sent toward the configured target implementation.</p>
+<p>At this point, the distinction between governance and the external system becomes especially important.</p>
+<p>Synentra governs the invocation through its configured runtime behavior. The external MCP server performs the operation it implements.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="stage-g--the-upstream-system-responds">Stage G — The upstream system responds<a href="#stage-g--the-upstream-system-responds" class="hash-link" aria-label="Direct link to Stage G — The upstream system responds" title="Direct link to Stage G — The upstream system responds" translate="no">​</a></h3>
+<p>The external system may:</p>
+<ul>
+<li class="">Return a successful response.</li>
+<li class="">Return an error.</li>
+<li class="">Reject the request.</li>
+<li class="">Fail to respond within the relevant timeout.</li>
+<li class="">Perform an action but leave the caller uncertain about the result.</li>
+</ul>
+<p>These are execution-level possibilities, not policy decisions.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="stage-h--evidence-is-recorded">Stage H — Evidence is recorded<a href="#stage-h--evidence-is-recorded" class="hash-link" aria-label="Direct link to Stage H — Evidence is recorded" title="Direct link to Stage H — Evidence is recorded" translate="no">​</a></h3>
+<p>Relevant evidence may include the decision, execution state, dispatch attempt, upstream response, and retained data.</p>
+<p>The exact records and their fields must be verified against the selected release and configuration.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="stage-i--the-outcome-is-verified">Stage I — The outcome is verified<a href="#stage-i--the-outcome-is-verified" class="hash-link" aria-label="Direct link to Stage I — The outcome is verified" title="Direct link to Stage I — The outcome is verified" translate="no">​</a></h3>
+<p>Finally, determine whether the intended result actually occurred.</p>
+<p>For example:</p>
+<blockquote>
+<p>Did the agent actually obtain the expected file contents?</p>
+</blockquote>
+<p>Or, for a mutating operation:</p>
+<blockquote>
+<p>Was the intended change actually applied?</p>
+</blockquote>
+<p>This is a separate question from whether the request was permitted or whether the upstream server returned a successful HTTP status.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-8--separate-the-evidence">Step 8 — Separate the evidence<a href="#step-8--separate-the-evidence" class="hash-link" aria-label="Direct link to Step 8 — Separate the evidence" title="Direct link to Step 8 — Separate the evidence" translate="no">​</a></h2>
+<p>A governed invocation is easier to understand when its evidence is separated into distinct categories.</p>
+<table><thead><tr><th>Evidence</th><th>Question it answers</th></tr></thead><tbody><tr><td>Principal</td><td>Who made the request?</td></tr><tr><td>Operation</td><td>What action was requested?</td></tr><tr><td>Policy decision</td><td>Was the request permitted, denied, or held for review?</td></tr><tr><td>Admission</td><td>Was the request admitted to the execution process?</td></tr><tr><td>Dispatch attempt</td><td>Was the invocation sent to the target?</td></tr><tr><td>Execution state</td><td>What is known about the execution lifecycle?</td></tr><tr><td>Upstream HTTP status</td><td>What status did the upstream HTTP layer return, if applicable and captured?</td></tr><tr><td>Retained response</td><td>Which response fields or data were actually retained?</td></tr><tr><td>Outcome verification</td><td>Was the intended result independently verified?</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-this-separation-matters">Why this separation matters<a href="#why-this-separation-matters" class="hash-link" aria-label="Direct link to Why this separation matters" title="Direct link to Why this separation matters" translate="no">​</a></h3>
+<p>A successful policy decision is not proof of execution.</p>
+<p>An execution attempt is not proof of success.</p>
+<p>An upstream response is not necessarily proof of the intended business outcome.</p>
+<p>A retained response may be incomplete.</p>
+<p>A timeout may leave the execution outcome uncertain.</p>
+<p>These distinctions are essential when debugging, auditing, or designing reliable agent workflows.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-9--interpret-the-expected-observations">Step 9 — Interpret the expected observations<a href="#step-9--interpret-the-expected-observations" class="hash-link" aria-label="Direct link to Step 9 — Interpret the expected observations" title="Direct link to Step 9 — Interpret the expected observations" translate="no">​</a></h2>
+<p>These observations are conceptual scenarios, not fabricated API responses or claims of executed tests.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="scenario-1--an-explicitly-permitted-read">Scenario 1 — An explicitly permitted read<a href="#scenario-1--an-explicitly-permitted-read" class="hash-link" aria-label="Direct link to Scenario 1 — An explicitly permitted read" title="Direct link to Scenario 1 — An explicitly permitted read" translate="no">​</a></h3>
+<p>A request for <code>filesystem.read_file</code> matches the relevant policy.</p>
+<p><strong>Expected conceptual behavior:</strong> the request may progress toward admission and execution.</p>
+<p><strong>What to investigate:</strong> the decision evidence, admission state, dispatch evidence, upstream response, and whether the returned content matches the intended file.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="scenario-2--an-operation-requiring-review">Scenario 2 — An operation requiring review<a href="#scenario-2--an-operation-requiring-review" class="hash-link" aria-label="Direct link to Scenario 2 — An operation requiring review" title="Direct link to Scenario 2 — An operation requiring review" translate="no">​</a></h3>
+<p>A request matches a review-required policy.</p>
+<p><strong>Expected conceptual behavior:</strong> the invocation remains paused pending the required review.</p>
+<p><strong>What to investigate:</strong> the review state, reviewer authority, approval evidence, and revalidation behavior before resumption.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="scenario-3--a-denied-operation">Scenario 3 — A denied operation<a href="#scenario-3--a-denied-operation" class="hash-link" aria-label="Direct link to Scenario 3 — A denied operation" title="Direct link to Scenario 3 — A denied operation" translate="no">​</a></h3>
+<p>A request does not satisfy the applicable policy.</p>
+<p><strong>Expected conceptual behavior:</strong> the governed request is denied and is not dispatched.</p>
+<p><strong>What to investigate:</strong> the resolved principal, requested operation, active policy, restrictions, and decision evidence.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="scenario-4--an-upstream-error">Scenario 4 — An upstream error<a href="#scenario-4--an-upstream-error" class="hash-link" aria-label="Direct link to Scenario 4 — An upstream error" title="Direct link to Scenario 4 — An upstream error" translate="no">​</a></h3>
+<p>The policy permits progression, but the external MCP server returns an error.</p>
+<p><strong>Expected conceptual behavior:</strong> the policy decision and execution result remain distinct.</p>
+<p><strong>What to investigate:</strong> dispatch evidence, execution state, upstream response, retained response data, and whether any partial effect occurred.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="scenario-5--a-timeout-after-dispatch">Scenario 5 — A timeout after dispatch<a href="#scenario-5--a-timeout-after-dispatch" class="hash-link" aria-label="Direct link to Scenario 5 — A timeout after dispatch" title="Direct link to Scenario 5 — A timeout after dispatch" translate="no">​</a></h3>
+<p>The request is dispatched, but the runtime does not receive a definitive response within the expected time.</p>
+<p><strong>Expected conceptual behavior:</strong> the result may be uncertain.</p>
+<p><strong>What to investigate:</strong> the execution state, available upstream evidence, and whether the external system performed the operation.</p>
+<p>For a mutating operation, avoid blindly retrying. Reconcile the upstream effect before deciding whether another invocation is safe.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="scenario-6--a-missing-response-body">Scenario 6 — A missing response body<a href="#scenario-6--a-missing-response-body" class="hash-link" aria-label="Direct link to Scenario 6 — A missing response body" title="Direct link to Scenario 6 — A missing response body" translate="no">​</a></h3>
+<p>The upstream system may have returned data that was not retained.</p>
+<p><strong>Expected conceptual behavior:</strong> the absence of retained response content does not necessarily mean that the upstream system returned no content.</p>
+<p><strong>What to investigate:</strong> response-retention settings and available execution evidence.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="troubleshooting-guide">Troubleshooting guide<a href="#troubleshooting-guide" class="hash-link" aria-label="Direct link to Troubleshooting guide" title="Direct link to Troubleshooting guide" translate="no">​</a></h2>
+<table><thead><tr><th>Symptom</th><th>What to investigate</th></tr></thead><tbody><tr><td>Target unreachable</td><td>MCP service availability, configured endpoint, network connectivity, target-side logs</td></tr><tr><td>Policy denial</td><td>Resolved principal, operation identifier, active bundle, policy match, restrictions</td></tr><tr><td>Review pending</td><td>Review requirements, reviewer authority, approval state, resume/revalidation behavior</td></tr><tr><td>Timeout</td><td>Dispatch evidence, execution state, upstream reconciliation before retry</td></tr><tr><td>Missing response body</td><td>Response-retention configuration and available evidence</td></tr><tr><td>Unexpected operation mapping</td><td>Canonical operation, binding configuration, target tool name</td></tr><tr><td>Unexpected identity</td><td>Authentication configuration, principal resolution, claims/scopes and policy matching</td></tr></tbody></table>
+<p>This table is a diagnostic guide, not a claim that every listed field or log is available in every release.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="frequently-asked-questions">Frequently asked questions<a href="#frequently-asked-questions" class="hash-link" aria-label="Direct link to Frequently asked questions" title="Direct link to Frequently asked questions" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="does-allow-mean-the-operation-succeeded">Does ALLOW mean the operation succeeded?<a href="#does-allow-mean-the-operation-succeeded" class="hash-link" aria-label="Direct link to Does ALLOW mean the operation succeeded?" title="Direct link to Does ALLOW mean the operation succeeded?" translate="no">​</a></h3>
+<p>No. ALLOW permits the request to progress according to the applicable governance configuration. It does not independently establish execution or business success.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="is-the-mcp-filesystem-server-built-into-synentra">Is the MCP filesystem server built into Synentra?<a href="#is-the-mcp-filesystem-server-built-into-synentra" class="hash-link" aria-label="Direct link to Is the MCP filesystem server built into Synentra?" title="Direct link to Is the MCP filesystem server built into Synentra?" translate="no">​</a></h3>
+<p>The sample references an external MCP target. The filesystem MCP server is separately operated.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="does-http-200-prove-that-the-intended-business-outcome-occurred">Does HTTP 200 prove that the intended business outcome occurred?<a href="#does-http-200-prove-that-the-intended-business-outcome-occurred" class="hash-link" aria-label="Direct link to Does HTTP 200 prove that the intended business outcome occurred?" title="Direct link to Does HTTP 200 prove that the intended business outcome occurred?" translate="no">​</a></h3>
+<p>No. HTTP status and business outcome are separate pieces of evidence.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="does-approval-automatically-mean-a-reviewed-request-can-execute-without-further-checks">Does approval automatically mean a reviewed request can execute without further checks?<a href="#does-approval-automatically-mean-a-reviewed-request-can-execute-without-further-checks" class="hash-link" aria-label="Direct link to Does approval automatically mean a reviewed request can execute without further checks?" title="Direct link to Does approval automatically mean a reviewed request can execute without further checks?" translate="no">​</a></h3>
+<p>Approval should not be treated as permanent or unrestricted authorization. The relevant context and policy should be revalidated before resumption, according to the behavior of the selected release.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="can-an-uncertain-operation-be-blindly-retried">Can an uncertain operation be blindly retried?<a href="#can-an-uncertain-operation-be-blindly-retried" class="hash-link" aria-label="Direct link to Can an uncertain operation be blindly retried?" title="Direct link to Can an uncertain operation be blindly retried?" translate="no">​</a></h3>
+<p>No. Especially for mutating operations, a timeout can leave the outcome uncertain. Reconcile the upstream effect and evaluate retry safety before retrying.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="does-a-missing-retained-response-mean-the-operation-did-not-happen">Does a missing retained response mean the operation did not happen?<a href="#does-a-missing-retained-response-mean-the-operation-did-not-happen" class="hash-link" aria-label="Direct link to Does a missing retained response mean the operation did not happen?" title="Direct link to Does a missing retained response mean the operation did not happen?" translate="no">​</a></h3>
+<p>Not necessarily. Response-retention settings may omit response content. Execution evidence and upstream reconciliation may still be necessary.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="does-the-governance-configuration-replace-target-side-security">Does the governance configuration replace target-side security?<a href="#does-the-governance-configuration-replace-target-side-security" class="hash-link" aria-label="Direct link to Does the governance configuration replace target-side security?" title="Direct link to Does the governance configuration replace target-side security?" translate="no">​</a></h3>
+<p>No. The external system still needs appropriate validation, permissions, security controls, and operational safeguards.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="cleanup-and-security-considerations">Cleanup and security considerations<a href="#cleanup-and-security-considerations" class="hash-link" aria-label="Direct link to Cleanup and security considerations" title="Direct link to Cleanup and security considerations" translate="no">​</a></h2>
+<p>For a future hands-on exercise:</p>
+<ul>
+<li class="">Use synthetic data.</li>
+<li class="">Use a dedicated test workspace.</li>
+<li class="">Restrict outbound connectivity.</li>
+<li class="">Avoid production credentials.</li>
+<li class="">Remove temporary credentials after testing.</li>
+<li class="">Revoke temporary grants.</li>
+<li class="">Keep secrets out of logs.</li>
+<li class="">Review retained responses for sensitive content.</li>
+<li class="">Preserve relevant audit evidence.</li>
+<li class="">Reconcile uncertain mutating operations before retrying.</li>
+</ul>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-must-be-verified-before-this-becomes-an-executable-tutorial">What must be verified before this becomes an executable tutorial?<a href="#what-must-be-verified-before-this-becomes-an-executable-tutorial" class="hash-link" aria-label="Direct link to What must be verified before this becomes an executable tutorial?" title="Direct link to What must be verified before this becomes an executable tutorial?" translate="no">​</a></h2>
+<p>This walkthrough deliberately avoids invented commands or payloads.</p>
+<p>Before publishing an executable version, verify all of the following against a pinned release:</p>
+<ul class="contains-task-list containsTaskList_mC6p">
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Exact repository commit or release tag.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Exact API routes and methods.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Request and response schemas.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Authentication mechanism and identity mapping.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Startup configuration.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Persistence configuration.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->LocalVault configuration and lifecycle.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Secret provider and credential binding.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->MCP target fixture.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Filesystem resource resolution and path restrictions.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Policy evaluation behavior.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Review and revalidation behavior.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Execution and admission lifecycle.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Response-retention configuration.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Test expectations.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->End-to-end invocation.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Outcome verification.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <!-- -->Cleanup procedures.</li>
+</ul>
+<p>Only after these items are verified and the exercise is actually executed should the document be presented as an executable tutorial.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="conclusion">Conclusion<a href="#conclusion" class="hash-link" aria-label="Direct link to Conclusion" title="Direct link to Conclusion" translate="no">​</a></h2>
+<p>The goal of runtime governance is not simply to decide whether an agent is allowed to use a tool.</p>
+<p>A governed invocation involves multiple distinct questions: who is requesting the operation, what operation is being requested, which policy applies, whether the request can proceed, whether it is dispatched, what the external system does, and whether the intended outcome is verified.</p>
+<p>Keeping those stages distinct makes agent integrations easier to reason about, investigate, and govern.</p>
+<p><strong>Explore Synentra:</strong> <a href="https://github.com/synentra/synentra" target="_blank" rel="noopener noreferrer" class="">Review the Synentra repository</a>.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">Last updated<!-- --> on <b><time datetime="2026-12-02T22:32:04.000Z" itemprop="dateModified">Dec 2, 2026</time></b></span></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/tutorials"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Tutorials</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/architecture"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Architecture</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#understand-the-scenario-before-opening-the-repository" class="table-of-contents__link toc-highlight">Understand the scenario before opening the repository</a><ul><li><a href="#the-conceptual-lifecycle" class="table-of-contents__link toc-highlight">The conceptual lifecycle</a></li></ul></li><li><a href="#prerequisites-for-a-future-executable-exercise" class="table-of-contents__link toc-highlight">Prerequisites for a future executable exercise</a></li><li><a href="#step-1--inspect-the-governance-sample" class="table-of-contents__link toc-highlight">Step 1 — Inspect the governance sample</a><ul><li><a href="#what-is-a-governancebundle" class="table-of-contents__link toc-highlight">What is a GovernanceBundle?</a></li><li><a href="#your-checkpoint" class="table-of-contents__link toc-highlight">Your checkpoint</a></li></ul></li><li><a href="#step-2--understand-the-target" class="table-of-contents__link toc-highlight">Step 2 — Understand the target</a><ul><li><a href="#what-is-a-target" class="table-of-contents__link toc-highlight">What is a target?</a></li><li><a href="#what-should-you-inspect" class="table-of-contents__link toc-highlight">What should you inspect?</a></li><li><a href="#your-checkpoint-1" class="table-of-contents__link toc-highlight">Your checkpoint</a></li></ul></li><li><a href="#step-3--understand-the-operation" class="table-of-contents__link toc-highlight">Step 3 — Understand the operation</a><ul><li><a href="#what-is-an-operation" class="table-of-contents__link toc-highlight">What is an operation?</a></li><li><a href="#why-does-this-distinction-matter" class="table-of-contents__link toc-highlight">Why does this distinction matter?</a></li><li><a href="#your-checkpoint-2" class="table-of-contents__link toc-highlight">Your checkpoint</a></li></ul></li><li><a href="#step-4--understand-the-binding" class="table-of-contents__link toc-highlight">Step 4 — Understand the binding</a><ul><li><a href="#what-is-a-binding" class="table-of-contents__link toc-highlight">What is a binding?</a></li><li><a href="#your-checkpoint-3" class="table-of-contents__link toc-highlight">Your checkpoint</a></li></ul></li><li><a href="#step-5--understand-policy-evaluation" class="table-of-contents__link toc-highlight">Step 5 — Understand policy evaluation</a><ul><li><a href="#what-does-policy-evaluation-mean" class="table-of-contents__link toc-highlight">What does policy evaluation mean?</a></li><li><a href="#the-three-conceptual-decisions" class="table-of-contents__link toc-highlight">The three conceptual decisions</a></li><li><a href="#your-checkpoint-4" class="table-of-contents__link toc-highlight">Your checkpoint</a></li></ul></li><li><a href="#step-6--understand-identity" class="table-of-contents__link toc-highlight">Step 6 — Understand identity</a><ul><li><a href="#what-does-identity-resolution-mean" class="table-of-contents__link toc-highlight">What does identity resolution mean?</a></li><li><a href="#why-identity-matters" class="table-of-contents__link toc-highlight">Why identity matters</a></li><li><a href="#your-checkpoint-5" class="table-of-contents__link toc-highlight">Your checkpoint</a></li></ul></li><li><a href="#step-7--follow-the-invocation-lifecycle" class="table-of-contents__link toc-highlight">Step 7 — Follow the invocation lifecycle</a><ul><li><a href="#stage-a--the-agent-requests-an-operation" class="table-of-contents__link toc-highlight">Stage A — The agent requests an operation</a></li><li><a href="#stage-b--identity-is-resolved" class="table-of-contents__link toc-highlight">Stage B — Identity is resolved</a></li><li><a href="#stage-c--context-and-policy-are-evaluated" class="table-of-contents__link toc-highlight">Stage C — Context and policy are evaluated</a></li><li><a href="#stage-d--the-decision-determines-the-next-step" class="table-of-contents__link toc-highlight">Stage D — The decision determines the next step</a></li><li><a href="#stage-e--admission-and-execution" class="table-of-contents__link toc-highlight">Stage E — Admission and execution</a></li><li><a href="#stage-f--dispatch" class="table-of-contents__link toc-highlight">Stage F — Dispatch</a></li><li><a href="#stage-g--the-upstream-system-responds" class="table-of-contents__link toc-highlight">Stage G — The upstream system responds</a></li><li><a href="#stage-h--evidence-is-recorded" class="table-of-contents__link toc-highlight">Stage H — Evidence is recorded</a></li><li><a href="#stage-i--the-outcome-is-verified" class="table-of-contents__link toc-highlight">Stage I — The outcome is verified</a></li></ul></li><li><a href="#step-8--separate-the-evidence" class="table-of-contents__link toc-highlight">Step 8 — Separate the evidence</a><ul><li><a href="#why-this-separation-matters" class="table-of-contents__link toc-highlight">Why this separation matters</a></li></ul></li><li><a href="#step-9--interpret-the-expected-observations" class="table-of-contents__link toc-highlight">Step 9 — Interpret the expected observations</a><ul><li><a href="#scenario-1--an-explicitly-permitted-read" class="table-of-contents__link toc-highlight">Scenario 1 — An explicitly permitted read</a></li><li><a href="#scenario-2--an-operation-requiring-review" class="table-of-contents__link toc-highlight">Scenario 2 — An operation requiring review</a></li><li><a href="#scenario-3--a-denied-operation" class="table-of-contents__link toc-highlight">Scenario 3 — A denied operation</a></li><li><a href="#scenario-4--an-upstream-error" class="table-of-contents__link toc-highlight">Scenario 4 — An upstream error</a></li><li><a href="#scenario-5--a-timeout-after-dispatch" class="table-of-contents__link toc-highlight">Scenario 5 — A timeout after dispatch</a></li><li><a href="#scenario-6--a-missing-response-body" class="table-of-contents__link toc-highlight">Scenario 6 — A missing response body</a></li></ul></li><li><a href="#troubleshooting-guide" class="table-of-contents__link toc-highlight">Troubleshooting guide</a></li><li><a href="#frequently-asked-questions" class="table-of-contents__link toc-highlight">Frequently asked questions</a><ul><li><a href="#does-allow-mean-the-operation-succeeded" class="table-of-contents__link toc-highlight">Does ALLOW mean the operation succeeded?</a></li><li><a href="#is-the-mcp-filesystem-server-built-into-synentra" class="table-of-contents__link toc-highlight">Is the MCP filesystem server built into Synentra?</a></li><li><a href="#does-http-200-prove-that-the-intended-business-outcome-occurred" class="table-of-contents__link toc-highlight">Does HTTP 200 prove that the intended business outcome occurred?</a></li><li><a href="#does-approval-automatically-mean-a-reviewed-request-can-execute-without-further-checks" class="table-of-contents__link toc-highlight">Does approval automatically mean a reviewed request can execute without further checks?</a></li><li><a href="#can-an-uncertain-operation-be-blindly-retried" class="table-of-contents__link toc-highlight">Can an uncertain operation be blindly retried?</a></li><li><a href="#does-a-missing-retained-response-mean-the-operation-did-not-happen" class="table-of-contents__link toc-highlight">Does a missing retained response mean the operation did not happen?</a></li><li><a href="#does-the-governance-configuration-replace-target-side-security" class="table-of-contents__link toc-highlight">Does the governance configuration replace target-side security?</a></li></ul></li><li><a href="#cleanup-and-security-considerations" class="table-of-contents__link toc-highlight">Cleanup and security considerations</a></li><li><a href="#what-must-be-verified-before-this-becomes-an-executable-tutorial" class="table-of-contents__link toc-highlight">What must be verified before this becomes an executable tutorial?</a></li><li><a href="#conclusion" class="table-of-contents__link toc-highlight">Conclusion</a></li></ul></div></div></div><div style="margin-top:2rem;padding:1rem 0;border-top:1px solid var(--ifm-toc-border-color)"><p style="font-weight:bold">Was this helpful?</p><div style="display:flex;gap:0.5rem"><button style="padding:0.5rem 1rem;cursor:pointer" class="button button--outline button--primary">👍 Yes</button><button style="padding:0.5rem 1rem;cursor:pointer" class="button button--outline button--primary">👎 No</button></div></div></div></main></div></div></div><footer class="footer_xBL4"><div class="container inner_gbZ8"><div class="directory_bE9b"><div class="brand_jTdM"><a class="logoLink_WPWT" aria-label="Synentra home" href="/"><img src="/img/logo.png" alt="Synentra" width="132" height="44" loading="lazy"></a><p>Intent-Aware Runtime Governance<br>for AI Agents.</p></div><nav class="navigation_o8fP" aria-label="Footer navigation"><div class="linkGroup_Ckfr"><h3>Explore</h3><ul><li><a href="/docs/getting-started">Getting started</a></li><li><a href="/docs/quickstart/run-synentra-with-docker">QuickStart</a></li><li><a href="/docs/architecture/system-overview">Architecture</a></li><li><a href="/docs/reference/api/overview">API reference</a></li></ul></div><div class="linkGroup_Ckfr"><h3>Build</h3><ul><li><a href="/docs/integrations/http">HTTP integration</a></li><li><a href="/docs/integrations/mcp">MCP integration</a></li><li><a href="/docs/reference/diagnostics/troubleshooting">Troubleshooting</a></li><li><a href="https://github.com/synentra/synentra">Source code</a></li></ul></div><div class="linkGroup_Ckfr"><h3>Connect</h3><ul><li><a href="https://github.com/synentra/synentra/discussions">Discussions</a></li><li><a href="https://github.com/synentra/synentra/issues">Report an issue</a></li><li><a href="/design-partners">Design partners</a></li><li><a href="https://www.linkedin.com/company/synentra">LinkedIn</a></li></ul></div></nav></div><div class="bottom_T_7l"><span>© <!-- -->2026<!-- --> Synentra</span><div><span>Self-hosted · HTTP + MCP</span><a href="https://github.com/synentra/synentra/blob/main/LICENSE">Apache 2.0</a><a href="#" aria-label="Back to top of page">Back to top ↑</a></div></div></div></footer></div>
+</body>
+</html>
