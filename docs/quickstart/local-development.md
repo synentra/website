@@ -86,25 +86,24 @@ Create `keycloak/realm-export.json`:
   "resetPasswordAllowed": false,
   "loginWithEmailAllowed": true,
   "duplicateEmailsAllowed": false,
+  "verifyEmail": false,
+  "loginTheme": "",
   "bruteForceProtected": true,
   "roles": {
     "realm": [
-      {
-        "name": "admin"
-      },
-      {
-        "name": "reviewer"
-      },
-      {
-        "name": "agent"
-      }
+      { "name": "admin" },
+      { "name": "reviewer" },
+      { "name": "agent" }
     ]
   },
   "users": [
     {
       "username": "admin",
+      "firstName": "Synentra",
+      "lastName": "Administrator",
       "enabled": true,
       "emailVerified": true,
+      "requiredActions": [],
       "email": "admin@example.test",
       "credentials": [
         {
@@ -113,19 +112,18 @@ Create `keycloak/realm-export.json`:
           "temporary": false
         }
       ],
-      "realmRoles": [
-        "admin"
-      ],
+      "realmRoles": ["admin"],
       "attributes": {
-        "security_scope": [
-          "demo"
-        ]
+        "security_scope": ["demo"]
       }
     },
     {
       "username": "reviewer",
+      "firstName": "Synentra",
+      "lastName": "Reviewer",
       "enabled": true,
       "emailVerified": true,
+      "requiredActions": [],
       "email": "reviewer@example.test",
       "credentials": [
         {
@@ -134,19 +132,18 @@ Create `keycloak/realm-export.json`:
           "temporary": false
         }
       ],
-      "realmRoles": [
-        "reviewer"
-      ],
+      "realmRoles": ["reviewer"],
       "attributes": {
-        "security_scope": [
-          "demo"
-        ]
+        "security_scope": ["demo"]
       }
     },
     {
       "username": "agent",
+      "firstName": "Synentra",
+      "lastName": "Agent",
       "enabled": true,
       "emailVerified": true,
+      "requiredActions": [],
       "email": "agent@example.test",
       "credentials": [
         {
@@ -155,13 +152,9 @@ Create `keycloak/realm-export.json`:
           "temporary": false
         }
       ],
-      "realmRoles": [
-        "agent"
-      ],
+      "realmRoles": ["agent"],
       "attributes": {
-        "security_scope": [
-          "demo"
-        ]
+        "security_scope": ["demo"]
       }
     }
   ],
