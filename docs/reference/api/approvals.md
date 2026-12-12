@@ -37,5 +37,3 @@ Approval-state errors can be reported as validation diagnostics rather than a un
 An approved request does not automatically complete execution. The caller resumes the original invocation through the invocation API. Current authority is checked again.
 
 Approval remains bound to the reviewed request. Changing the operation, binding, caller, or arguments cannot silently reuse approval. Expiration, revocation, quarantine, and active-configuration changes can prevent continuation.
-
-See [review walkthrough](../../quickstart/review-workflow) for the end-to-end sequence.

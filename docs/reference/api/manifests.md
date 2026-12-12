@@ -36,4 +36,4 @@ Store and activation do not establish network reachability or successful target 
 
 ## Example workflow
 
-Use the complete commands in [QuickStart](../../quickstart/first-invocation). Inspect every response before submitting invocations. Activation changes can invalidate queued work under earlier revisions.
+Use the complete commands in [QuickStart](../../quickstart/govern-first-api). Inspect every response before submitting invocations. Activation changes can invalidate queued work under earlier revisions.

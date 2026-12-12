@@ -39,4 +39,4 @@ Reduce oversized input below 512 KiB. Remove duplicate keys, unknown fields, YAM
 
 Validation checks structure and registration. It does not certify target availability, valid credentials, or a functioning provider behind every advertised capability.
 
-The filesystem sample references a custom resolver. If it fails registration checks, either install the intended resolver or use the simpler [QuickStart bundle](../../quickstart/first-invocation.md). Do not remove required governance merely to silence a validation error.
+The filesystem sample references a custom resolver. If it fails registration checks, either install the intended resolver or use the simpler [QuickStart bundle](../../quickstart/govern-first-api.md). Do not remove required governance merely to silence a validation error.
