@@ -8,7 +8,7 @@ description: "Connect an HTTP API — Synentra v2 documentation."
 
 ## Register the target and operation
 
-Define a target with `adapterRef: http` and `configuration.endpoint`. Define an operation with an input schema, mutability, and applicable policies. Connect them with an HTTP binding's `method` and `path`.
+Define a target with `adapterRef: adapter/http` and `configuration.endpoint`. Define an operation with an input schema, mutability, and applicable policies. Connect them with an HTTP binding's `method` and `path`.
 
 Use the QuickStart's inventory example as a complete credential-free local pattern. For a real credential-bearing service, configure an HTTPS endpoint and credential binding.
 
