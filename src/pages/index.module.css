@@ -175,7 +175,7 @@
 .eyebrow { width: fit-content; margin: 0 auto 1.8rem; border: 1px solid #e2738738; padding: .6rem 1rem; border-radius: 30px; background: #e2738708; font-size: .65rem; }
 .eyebrow > span { border-radius: 50%; }
 .title { font-size: clamp(2.8rem, 5.5vw, 5.3rem); max-width: 1000px; margin: 0 auto 1.5rem; font-weight: 650; letter-spacing: -.06em; line-height: 1.06; }
-.title span { background: linear-gradient(100deg, #ffe1df 5%, #ff8e99 45%, #ef5267 95%); background-clip: text; -webkit-background-clip: text; color: transparent; padding-bottom: .08em; }
+.title span { background: linear-gradient(100deg, #ffe1df 5%, #ff8e99 45%, #ef5267 95%); background-clip: text; -webkit-background-clip: text; color: transparent; padding-bottom: .13em; }
 .lead { font-size: clamp(1.1rem, 1.6vw, 1.45rem); font-weight: 450; }
 .description { max-width: 660px; margin: .9rem auto 0; font-size: .98rem; line-height: 1.8; }
 .heroCopy .actions, .compatibility { justify-content: center; }
